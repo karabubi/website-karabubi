@@ -42,7 +42,8 @@ app.use(
     origin: [
       "https://saleh-alkarabubi.site",
       "https://www.saleh-alkarabubi.site",
-      "http://localhost:5173"
+      "http://localhost:5173",
+      "https://website-karabubi-1n4gh3ckr-karabubis-projects.vercel.app"
     ],
     allowHeaders: [
       "Content-Type",
