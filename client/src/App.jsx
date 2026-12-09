@@ -1,3 +1,6 @@
+import Applications from './components/Applications';
+import LiteraryReflections from "./components/LiteraryReflections";
+import AdminLiteraryReflections from "./components/AdminLiteraryReflections";
 import React from "react";
 import {
   BrowserRouter as Router,
@@ -35,11 +38,20 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/photos" element={<Photos />} />
+          <Route path="/applications" element={<Applications />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/wisdom" element={<Wisdom />} />
           <Route path="/admin/wisdom" element={<AdminWisdom />} />
           <Route path="/wisdom-poetry" element={<WisdomPoetry />} />
           <Route path="/admin/wisdom-poetry" element={<AdminWisdomPoetry />} />
+          <Route
+            path="/literary-reflections"
+            element={<LiteraryReflections />}
+          />
+          <Route
+            path="/admin/literary-reflections"
+            element={<AdminLiteraryReflections />}
+          />
           <Route path="/videos" element={<Videos />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/admin/gallery" element={<AdminGallery />} />
