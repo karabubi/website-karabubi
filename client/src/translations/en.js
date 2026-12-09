@@ -1,5 +1,6 @@
 const en = {
   nav: {
+    applications: "Applications",
     home: "Home",
     about: "About",
     projects: "Projects",

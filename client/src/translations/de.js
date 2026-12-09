@@ -1,5 +1,6 @@
 const de = {
   nav: {
+    applications: "Anwendungen",
     home: "Startseite",
     about: "Über mich",
     projects: "Projekte",

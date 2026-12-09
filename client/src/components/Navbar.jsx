@@ -58,6 +58,7 @@ function Navbar() {
           <NavLink to="/" className={navClass}>{t.nav.home}</NavLink>
           <NavLink to="/about" className={navClass}>{t.nav.about}</NavLink>
           <NavLink to="/photos" className={navClass}>{t.nav.projects}</NavLink>
+          <NavLink to="/applications" className={navClass}>{t.nav.applications}</NavLink>
           <NavLink to="/contact" className={navClass}>{t.nav.contact}</NavLink>
           <NavLink to="/wisdom" className={navClass}>{t.nav.wisdom}</NavLink>
           <NavLink to="/wisdom-poetry" className={navClass}>{t.nav.poetry}</NavLink>

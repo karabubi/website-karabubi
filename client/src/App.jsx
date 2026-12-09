@@ -1,3 +1,4 @@
+import Applications from './components/Applications';
 import LiteraryReflections from "./components/LiteraryReflections";
 import AdminLiteraryReflections from "./components/AdminLiteraryReflections";
 import React from "react";
@@ -37,6 +38,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/photos" element={<Photos />} />
+          <Route path="/applications" element={<Applications />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/wisdom" element={<Wisdom />} />
           <Route path="/admin/wisdom" element={<AdminWisdom />} />

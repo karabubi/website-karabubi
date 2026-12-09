@@ -1,5 +1,6 @@
 const ar = {
   nav: {
+    applications: "التطبيقات",
     home: "الرئيسية",
     about: "نبذة عني",
     projects: "المشاريع",
