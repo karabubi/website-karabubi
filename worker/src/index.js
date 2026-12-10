@@ -78,32 +78,27 @@ app.get("/api/health", (c) => {
 });
 
 app.get("/api/db-health", async (c) => {
+  c.header("Cache-Control", "no-store");
+
   try {
-    return await withDb(c, async (client) => {
-      const result = await client.query(`
-        SELECT
-          current_database() AS database,
-          current_user AS user,
-          NOW() AS time
-      `);
-
-      return c.json({
-        status: "ok",
-        database: "connected",
-        result: result.rows[0]
-      });
+    await withDb(c, async (client) => {
+      await client.query("SELECT NOW()");
     });
-  } catch (error) {
-    console.error("Database error:", error);
 
-    return c.json(
-      {
-        status: "error",
-        database: "connection failed",
-        message: error.message
-      },
-      500
-    );
+    return c.json({
+      status: "ok",
+      database: "connected"
+    }, 200);
+
+  } catch (error) {
+    console.error("Database health check failed", {
+      code: error?.code || "UNKNOWN"
+    });
+
+    return c.json({
+      status: "error",
+      database: "unavailable"
+    }, 503);
   }
 });
 
