@@ -83,8 +83,11 @@ function LiteraryReflections() {
 
       try {
         const response = await fetch(
-          `${API_URL}/literary-reflections/random`
-        );
+            `${API_URL}/literary-reflections/random`,
+            {
+              credentials: "include",
+            }
+          );
 
         const data =
           await response.json();

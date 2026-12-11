@@ -83,8 +83,11 @@ function WisdomPoetry() {
 
       try {
         const response = await fetch(
-          `${API_URL}/wisdom-poetry/random`
-        );
+            `${API_URL}/wisdom-poetry/random`,
+            {
+              credentials: "include",
+            }
+          );
 
         const data =
           await response.json();

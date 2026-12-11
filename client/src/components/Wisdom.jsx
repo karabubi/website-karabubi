@@ -97,7 +97,10 @@ function Wisdom() {
       try {
         const response =
           await fetch(
-            `${API_URL}/wisdom/random`
+            `${API_URL}/wisdom/random`,
+            {
+              credentials: "include",
+            }
           );
 
         const data =
