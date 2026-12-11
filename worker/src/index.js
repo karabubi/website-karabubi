@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { secureHeaders } from "hono/secure-headers";
 import pg from "pg";
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
@@ -7,6 +8,24 @@ import { SignJWT, jwtVerify } from "jose";
 const { Client } = pg;
 
 const app = new Hono();
+
+// Production security headers
+app.use("*", secureHeaders({
+  strictTransportSecurity: "max-age=31536000",
+  xContentTypeOptions: "nosniff",
+  referrerPolicy: "strict-origin-when-cross-origin",
+  xPermittedCrossDomainPolicies: "none",
+  xXssProtection: "0",
+
+  // Preserve cross-origin media compatibility
+  crossOriginResourcePolicy: false,
+  crossOriginOpenerPolicy: false,
+  crossOriginEmbedderPolicy: false,
+  originAgentCluster: false,
+  xFrameOptions: false,
+  xDownloadOptions: false,
+  xDnsPrefetchControl: false
+}));
 
 const VISIT_WINDOW_MS = 30 * 60 * 1000;
 
