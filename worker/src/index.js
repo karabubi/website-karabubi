@@ -59,7 +59,6 @@ app.use(
   "/api/*",
   cors({
     origin: [
-      "https://website-karabubi-git-security-product-b9a2b6-karabubis-projects.vercel.app",
       "https://saleh-alkarabubi.site",
       "https://www.saleh-alkarabubi.site",
       "http://localhost:5173",
