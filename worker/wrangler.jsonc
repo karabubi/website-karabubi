@@ -17,5 +17,79 @@
 			"bucket_name": "website-karabubi-media",
 			"binding": "MEDIA"
 		}
+	],
+	"ratelimits": [
+		{
+			"name": "RATE_LOGIN",
+			"namespace_id": "494271576",
+			"simple": {
+				"limit": 5,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_REGISTER",
+			"namespace_id": "486102885",
+			"simple": {
+				"limit": 5,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_AUTH_ME",
+			"namespace_id": "698170682",
+			"simple": {
+				"limit": 60,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_LOGOUT",
+			"namespace_id": "702745330",
+			"simple": {
+				"limit": 20,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_ANALYTICS",
+			"namespace_id": "660935623",
+			"simple": {
+				"limit": 20,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_PUBLIC",
+			"namespace_id": "460028286",
+			"simple": {
+				"limit": 120,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_PRIVATE",
+			"namespace_id": "481041695",
+			"simple": {
+				"limit": 120,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_ADMIN_WRITE",
+			"namespace_id": "356582100",
+			"simple": {
+				"limit": 30,
+				"period": 60
+			}
+		},
+		{
+			"name": "RATE_PRIVATE_UPLOAD",
+			"namespace_id": "385704613",
+			"simple": {
+				"limit": 20,
+				"period": 60
+			}
+		}
 	]
 }
