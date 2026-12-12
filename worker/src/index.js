@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { rateLimitMiddleware } from "./rate-limit.mjs";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
 import pg from "pg";
@@ -80,6 +81,9 @@ app.use(
     credentials: true
   })
 );
+
+// API rate limiting: after CORS, before API routes
+app.use("/api/*", rateLimitMiddleware);
 
 app.get("/", (c) => {
   return c.json({
